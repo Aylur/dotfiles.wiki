@@ -7,14 +7,9 @@ sudo dnf install akmod-nvidia
 
 # Home Manager
 sh <(curl -L https://nixos.org/nix/install) --no-daemon
-nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-nix-channel --update
-nix-shell '<home-manager>' -A install
-
-# Configs
-git clone https://github.com/Aylur/dotfiles.git
-cp -r dotfiles/.config/* $HOME/.config
-home-manager switch
+ . ~/.nix-profile/etc/profile.d/nix.sh
+export NIX_CONFIG="experimental-features = nix-command flakes"
+nix run nixpkgs#home-manager -- switch --flake github:Aylur/dotfiles --impure
 ```
 
 Other stuff
